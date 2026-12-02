@@ -1,0 +1,104 @@
+# Data Dictionary — Service Requests v1
+
+## Dataset Overview
+
+| Attribute | Description |
+|---|---|
+| Dataset | Small Business Service Requests |
+| Version | 1.0 |
+| Data source | Simulated business operations |
+| Records | 250 |
+| Fields | 10 |
+| Reporting period | August – October 2026 |
+| Snapshot date | 31 October 2026 |
+| File formats | CSV and XLSX |
+| Purpose | Operational analysis, business intelligence and process improvement |
+
+This dataset is entirely fictional and contains no real customer, employee or client records.
+
+## Field Definitions
+
+| Field | Data Type | Description | Accepted Values / Format | Nullable |
+|---|---|---|---|---|
+| Request_ID | Text | Unique identifier assigned to each service request. | REQ-0001 to REQ-0250 | No |
+| Date_Received | Date | Date on which the request was received. | YYYY-MM-DD | No |
+| Category | Text | Business function associated with the request. | Billing, Customer Enquiries, General Administration, IT Support, Orders & Deliveries | No |
+| Priority | Text | Priority level assigned to the request. | High, Medium, Low | No |
+| Status | Text | Current request status at the snapshot date. | Completed, In Progress, Open | No |
+| Date_Completed | Date | Date on which the request was completed. | YYYY-MM-DD | Yes |
+| Target_Days | Integer | Target resolution time in calendar days, determined by priority. | 2, 4, 7 | No |
+| Assigned_To | Text | Fictional staff member assigned to the request. | Alex, Morgan, Sam, Taylor | Yes |
+| Resolution_Days | Integer | Number of calendar days between receipt and completion. | Non-negative integer | Yes |
+| Within_Target | Text | Indicates whether a completed request met its resolution target. | Yes, No | Yes |
+
+## Priority and Resolution Targets
+
+| Priority | Target Resolution Time |
+|---|---:|
+| High | 2 calendar days |
+| Medium | 4 calendar days |
+| Low | 7 calendar days |
+
+## Status Definitions
+
+- **Completed:** Request closed by the snapshot date.
+- **In Progress:** Request remains outstanding and is in progress.
+- **Open:** Request remains outstanding with an Open status.
+
+## Business Rules
+
+1. Each request must have a unique Request_ID.
+2. Completed requests must have a Date_Completed.
+3. Date_Completed must not precede Date_Received.
+4. Resolution_Days is calculated as Date_Completed minus Date_Received.
+5. Within_Target is recorded as Yes when Resolution_Days is less than or equal to Target_Days.
+6. Within_Target is recorded as No when Resolution_Days exceeds Target_Days.
+7. Date_Completed, Resolution_Days and Within_Target remain blank for outstanding requests.
+8. Target_Days is determined by the assigned priority.
+
+## Known Data Quality Issues
+
+The original dataset deliberately includes six requests without recorded ownership for data validation and process improvement practice.
+
+- Six requests have a blank Assigned_To field.
+- Four of these requests have a Completed status.
+- Request identifiers do not follow the chronological order of Date_Received.
+
+These records have been preserved to maintain the integrity of the original dataset and support future episodes.
+
+## Key Performance Indicator Definitions
+
+| KPI | Calculation |
+|---|---|
+| Total Requests | Count of all request records |
+| Completed Requests | Count of requests with Completed status |
+| Outstanding Requests | Count of requests with Open or In Progress status |
+| Completion Rate | Completed Requests / Total Requests × 100 |
+| On-Time Rate | Completed Requests Within Target / Completed Requests × 100 |
+| Average Resolution Days | Mean Resolution_Days for completed requests |
+| Missing Ownership | Count of requests with a blank Assigned_To field |
+| Monthly Incoming Requests | Count of requests grouped by month of Date_Received |
+
+## Dataset Limitations
+
+This dataset supports descriptive operational analysis but does not contain sufficient information to establish the underlying causes of performance differences.
+
+Information not captured includes:
+
+- Detailed request descriptions.
+- Request complexity.
+- Staff availability and capacity.
+- Assignment and reassignment history.
+- Triage and routing history.
+- Escalation history.
+- Historical status changes.
+
+Any proposed explanations for performance differences should therefore be treated as hypotheses rather than established findings.
+
+## Version History
+
+| Version | Date | Description |
+|---|---|---|
+| 1.0 | 2 December 2026 | Original baseline dataset for Episode 1 — Turning Business Data into Insights |
+
+Future dataset developments will be documented and versioned separately to preserve the original baseline.
